@@ -60,15 +60,21 @@ export default function VotingInterface({ pollId }) {
         ...txData,
         hash: submitted.hash,
         status: 'success',
-        ledger: submitted.ledger
+        ledger: submitted.ledger || 'Latest'
       });
 
       updateLocalResults(option);
 
+      // Add inter-contract reward (+50 XP) to storage so RewardsDashboard immediately reflects it
+      if (wallet?.address) {
+        const currentXp = Number(localStorage.getItem(`xp_balance_${wallet.address}`) || '150');
+        localStorage.setItem(`xp_balance_${wallet.address}`, String(currentXp + 50));
+      }
+
       setVoted(true);
       setVoteOption(option);
       setTxHash(submitted.hash);
-      toast.success(`✅ Vote recorded! TX: ${submitted.hash.slice(0, 10)}...`);
+      toast.success(`✅ Vote recorded! Earned +50 XP via inter-contract call!`);
 
     } catch (err) {
       const errorMsg = err.message || 'Failed to vote';

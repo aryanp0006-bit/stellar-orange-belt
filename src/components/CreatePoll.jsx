@@ -74,7 +74,7 @@ export default function CreatePoll({ onSuccess, onAddPoll }) {
           ...txData,
           hash: submitted.hash,
           status: 'success',
-          ledger: submitted.ledger,
+          ledger: submitted.ledger || 'Latest',
         });
 
         toast.success(`✅ Poll on-chain! TX: ${submitted.hash.slice(0, 10)}...`);
@@ -166,8 +166,8 @@ export default function CreatePoll({ onSuccess, onAddPoll }) {
 
         <button
           type="submit"
-          disabled={loading || !question.trim()}
-          className="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+          disabled={loading}
+          className="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
         >
           {loading ? (
             <>
