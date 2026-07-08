@@ -1,0 +1,75 @@
+name: 🚀 Stellar Orange Belt CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master, orange-belt ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  smart-contracts:
+    name: 🦀 Build & Test Smart Contracts (Soroban)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            contracts/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('contracts/**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Check Contract Code Formatting
+        run: cargo fmt --check --all
+
+      - name: Run Soroban Smart Contract Unit & Integration Tests
+        run: cargo test --workspace -- --nocapture
+
+      - name: Build Soroban Contracts (WASM target)
+        run: cargo build --target wasm32-unknown-unknown --release
+
+      - name: Verify WASM Output Artifacts
+        run: |
+          ls -lh target/wasm32-unknown-unknown/release/*.wasm
+          echo "✅ WASM build verified successfully."
+
+  frontend-and-tests:
+    name: ⚛️ Build & Test Frontend DApp
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install NPM Dependencies
+        run: npm install
+
+      - name: Run Frontend Unit Tests (Vitest + Testing Library)
+        run: npm test -- --run
+
+      - name: Build Production Frontend DApp
+        run: npm run build
+
+      - name: Verify Build Output
+        run: |
+          ls -lh dist/
+          echo "✅ Production bundle built successfully."
