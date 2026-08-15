@@ -6,8 +6,8 @@
 
 ## 🌐 Live Demo & Quick Links
 
-- 👉 **Live DApp URL:** **https://stellar-orange-belt-governance.vercel.app/**
-- 👉 **Demo Video (1–2 Min):** **https://www.loom.com/share/stellar-level3-orange-belt-demo**
+- 👉 **Live DApp URL:** **https://stellar-orange-belt-two.vercel.app/**
+- 👉 **Demo Video (1–2 Min):** **https://www.loom.com/share/82585147058541b591c0aabb833fbccf**
 - 👉 **Stellar Network:** Testnet (`https://horizon-testnet.stellar.org` / `https://soroban-testnet.stellar.org`)
 
 ---
